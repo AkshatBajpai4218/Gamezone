@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rock Paper Scissors - Result</title>
+    <style>
+        /* General Styling */
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(to right, #ff7e5f, #feb47b);  /* Gradient background */
+            color: white;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        h1 {
+            font-size: 3em;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.5);
+        }
+
+        p {
+            font-size: 1.5em;
+            margin: 10px;
+        }
+
+        .result-message {
+            font-size: 2em;
+            font-weight: bold;
+            margin: 20px;
+            text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.7);
+        }
+
+        /* Style for the choices */
+        .choice {
+            display: inline-block;
+            font-size: 1.2em;
+            padding: 10px 20px;
+            border-radius: 10px;
+            background-color: rgba(0, 0, 0, 0.4);
+            margin: 5px;
+            transition: transform 0.3s ease, background-color 0.3s ease;
+        }
+
+        .choice:hover {
+            transform: scale(1.1);
+            background-color: rgba(0, 0, 0, 0.6);
+        }
+
+        /* Button to play again */
+        .play-again-btn {
+            font-size: 1.5em;
+            padding: 15px 30px;
+            background-color: #64d9c3;
+            border: none;
+            border-radius: 10px;
+            color: white;
+            cursor: pointer;
+            margin-top: 30px;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+        }
+
+        .play-again-btn:hover {
+            background-color: #ff7e5f;
+            transform: scale(1.1);
+        }
+
+        /* For smooth animation */
+        .result {
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        /* Animation for fade-in effect */
+        @keyframes fadeIn {
+            0% {
+                opacity: 0;
+            }
+            100% {
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="result">
+        <h1>Rock Paper Scissors - Result</h1>
+
+        <div class="choice">
+            <p>Your choice: <strong>{{ choice }}</strong></p>
+        </div>
+        <div class="choice">
+            <p>Bot's choice: <strong>{{ botchoice }}</strong></p>
+        </div>
+
+        <div class="result-message">
+            {% if win == 1 %}
+                <p>You win! 🎉</p>
+            {% elif win == 0 %}
+                <p>You lose! 😔</p>
+            {% else %}
+                <p>It's a draw! 🤝</p>
+            {% endif %}
+        </div>
+
+        <a href="/rockpaperscissor">
+            <button class="play-again-btn">Play Again</button>
+        </a>
+        <a href="/games">
+            <button class="play-again-btn">Return</button>
+        </a>
+    </div>
+</body>
+</html>

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tic Tac Toe</title>
+    <style>
+        body {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+            font-family: 'Press Start 2P', cursive;
+            background: linear-gradient(to right, #FFE4B5, #FFE4E1);
+        }
+
+        .main_container {
+            text-align: center;
+            background-color: #FFDAB9;
+            padding: 20px;
+            border-radius: 20px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            animation: fadeIn 0.5s ease-in-out;
+            max-width: 500px;
+            width: 100%;
+        }
+
+        .container {
+            display: grid;
+            grid-template-columns: repeat(3, 100px);
+            grid-template-rows: repeat(3, 100px);
+            gap: 15px;
+            max-width: 330px;
+            margin: 30px auto;
+            padding: 10px;
+        }
+
+        .item {
+            background-color: #D3D3D3;
+            display: flex;
+            text-align: center;
+            justify-content: center;
+            align-items: center;
+            border-radius: 15px;
+            font-size: 36px;
+            color: #333;
+            font-weight: bold;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+            cursor: pointer;
+            height: 100px;
+            width: 100px;
+        }
+
+        .item:hover {
+            background-color: #DCDCDC;
+            transform: scale(1.1);
+        }
+
+        .text {
+            margin-bottom: 20px;
+            font-size: 28px;
+            color: #333;
+        }
+
+        .replay-btn,
+        .home-btn {
+            margin-top: 30px;
+            padding: 12px 20px;
+            background-color: #ADD8E6;
+            border: none;
+            border-radius: 15px;
+            font-size: 20px;
+            color: #fff;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+
+        .replay-btn:hover,
+        .home-btn:hover {
+            background-color: #87CEEB;
+            transform: scale(1.1);
+        }
+
+        @keyframes fadeIn {
+            0% {
+                opacity: 0;
+            }
+
+            100% {
+                opacity: 1;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                grid-template-columns: repeat(3, 80px);
+                grid-template-rows: repeat(3, 80px);
+                gap: 10px;
+            }
+
+            .item {
+                font-size: 28px;
+                height: 80px;
+                width: 80px;
+            }
+
+            .text {
+                font-size: 24px;
+            }
+
+            .replay-btn,
+            .home-btn {
+                font-size: 18px;
+                padding: 10px 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="main_container">
+        <div class="text">TIC TAC TOE</div>
+        {% if winner %}
+            <div class="text">
+                {% if winner == 'Draw' %}
+                    It's a Draw!
+                {% else %}
+                    Player {{ winner }} Wins!
+                {% endif %}
+            </div>
+            <!-- Button to return to the home page -->
+            
+            <div class="text">Player {{ turn }}'s Turn</div>
+        {% endif %}
+        <div class="container">
+            {% for i in range(9) %}
+                <form method="POST" action="{{ url_for('playgame') }}">
+                    <button type="submit" name="value" value="{{ i }}" class="item">{{ board[i] }}</button>
+                </form>
+            {% endfor %}
+        </div>
+        {% if winner %}
+            <a href="{{ url_for('replay') }}"><button class="replay-btn">Replay</button></a>
+            <a href="/games"><button class="home-btn">Return to Home</button></a>
+        {% else %}
+        {% endif %}
+    </div>
+</body>
+
+</html>

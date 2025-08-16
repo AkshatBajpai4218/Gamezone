@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rock Paper Scissors</title>
+    <style>
+        body {
+            background: linear-gradient(to right, #A8E6A3, #64D9C3);  /* Light Green to Soft Aqua */
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            display: flex;
+            margin: 0;
+        }
+        .game {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 10px;
+            gap: 20px;
+        }
+        img {
+            border-radius: 15px;
+            margin: 10px;
+            height: 200px;
+            box-shadow: 0px 4px 15px rgba(0,0,0, 0.5);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        img:hover {
+            transform: scale(1.1);
+            cursor: pointer;
+            box-shadow: 0px 4px 15px rgba(0,0,0, 0.8);
+        }
+        a {
+            display: block;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="game">
+        <div class="rock">
+            <a href="/rockpaperscissor?choice=Rock">
+                <img src="https://static.vecteezy.com/system/resources/previews/050/740/253/non_2x/cute-smiling-rock-cartoon-illustration-vector.jpg" alt="Rock🪨">
+                <p>Rock</p>
+            </a>    
+        </div>
+        <div class="paper">
+            <a href="/rockpaperscissor?choice=Paper">
+                <img src="https://img.freepik.com/free-vector/hand-drawn-paper-cartoon-illustration_23-2151352369.jpg" alt="Paper📃">
+                <p>Paper</p>
+            </a> 
+        </div>
+        <div class="scissor">
+            <a href="/rockpaperscissor?choice=Scissor">
+                <img src="https://media.istockphoto.com/id/1043551106/vector/scissors-vector-cartoon.jpg?s=612x612&w=0&k=20&c=iu7Ca7ucLnq0HyalszRYYjO29XFnbWlnP2MpoMop0iU=" alt="Scissors✂️">
+                <p>Scissors</p>
+            </a>    
+        </div>
+    </div>
+</body>
+</html>

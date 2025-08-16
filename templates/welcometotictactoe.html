@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome to Tic Tac Toe</title>
+    <style>
+        body{
+            background: linear-gradient(to right,#DDA0DD,#FFC0CB);
+            display: flex;
+            font-family: 'Press Start 2P', cursive;
+            justify-content: center;
+            align-items: center;
+            margin: auto;
+            height: 100vh;
+        }
+        .container{
+            background: linear-gradient(to right,#FFDAB9,#FFF5EE);
+            text-align: center;
+            padding: 10px;
+            border-radius: 15px;
+            box-shadow: 0 10px 10px 10px #EE82EE;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        .btn{
+            padding: 5px;
+            font-size: medium;
+            font-family: 'Press Start 2P', cursive;
+            background-color: #FAFAD2;
+            animation: all 0.5s ease;
+        }
+        .btn:hover{
+            background-color: #faf;
+            transform: translateY(-3px);
+        }
+        @keyframes fadeIn {
+            0%{
+                opacity: 0;
+            }
+            100% {
+                opacity: 0.5;
+                transform: translateY(20px);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1> Welcome to the Tic Tac Toe game</h1>
+        <a href="/playgame"><button type="submit"class="btn">Let's Play</button></a>
+    </div>
+</body>
+</html>

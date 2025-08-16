@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Games</title>
+    <!-- Google Font (Bangers for a bold and fun gaming feel) -->
+    <link href="https://fonts.googleapis.com/css2?family=Bangers&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            background-image: url('https://i.ytimg.com/vi/wVCuNtZNBH4/maxresdefault.jpg');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            font-family: 'Bangers', cursive;
+            /* Bold, playful gaming font */
+        }
+
+        /* Adding an overlay on the background image to make text readable */
+        body::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            /* Dark overlay */
+            z-index: -1;
+        }
+
+        /* Container for all game titles */
+        .all-games {
+            display: flex;
+            justify-content: space-evenly;
+            flex-wrap: wrap;
+            /* Allow the games to wrap on smaller screens */
+            max-width: 1000px;
+            padding: 20px;
+        }
+
+        /* Styling for individual game titles */
+        .game {
+            background-color: rgba(0, 0, 0, 0.6);
+            color: aliceblue;
+            font-size: 24px;
+            padding: 20px 40px;
+            margin: 10px;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            width: 200px;
+            text-align: center;
+        }
+
+        /* Add image inside the game div */
+        .game img {
+            width: 100%;
+            /* Make the image take up the full width of the game div */
+            height: 150px;
+            /* Set a fixed height for consistency */
+            border-radius: 10px;
+            margin-bottom: 15px;
+            /* Space between the image and the text */
+        }
+
+        /* Hover effect for game titles */
+        .game:hover {
+            background-color: #00b3e6;
+            /* Bright blue on hover */
+            transform: scale(1.1);
+            /* Slightly enlarge the text */
+            box-shadow: 0 5px 15px rgba(0, 179, 230, 0.6);
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="all-games">
+        <a href="/wordrescue">
+            <div class="game">
+                <img src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/358340/capsule_616x353.jpg?t=1717064970"
+                    alt="Word Rescue">
+                Word Rescue
+            </div>
+        </a>
+    
+        
+        <a href="/number">
+            <div class="game">
+                <img src="https://construct-static.com/uploads/195552/eae7fd38-b155-4635-9d6b-f506422f0043/guess-the-number-small.jpg" alt="number">
+                Number Guessing 
+            </div>
+        </a>
+        <a href="/rockpaperscissor">
+            <div class="game">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSfPzbqLUPCB-KpfXkzA7Nhzg2wVQje0O0eOw&s"
+                    alt="Rock Paper Scissors">
+                Rock Paper Scissors
+            </div>
+        </a>
+
+        <a href="/tictactoe">
+            <div class="game">
+                <img src="https://play-lh.googleusercontent.com/EUgRlCOH_jwtW39SaG7XeKq8pJsQfKkZB4MYED18npdsKeRZDmN9xVsSV3nbpoJGgIU=w526-h296-rw"
+                    alt="Tic Tac Toe">
+                Tic Tac Toe
+            </div>
+        </a>
+    </div>
+
+</body>
+
+</html>
